@@ -324,6 +324,7 @@ public class GameSessionImpl extends UnicastRemoteObject implements IGameSession
 
                 if (formaTiro.intersects(formaInimigo)) {
                     iteradorInimigos.remove();
+                    pontuacaoCompartilhada++;
                     atingiu = true;
                     break;
                 }

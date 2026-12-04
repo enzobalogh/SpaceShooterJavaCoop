@@ -167,6 +167,12 @@ public class Fase extends JPanel implements ActionListener {
 
     }
 
+    private void desenhaScore(Graphics2D graficos) {
+        graficos.setColor(Color.WHITE);
+        graficos.setFont(new Font("Arial", Font.BOLD, 28));
+        graficos.drawString("Score: " + estadoAtual.getPontuacaoCompartilhada(), 20, 40);
+    }
+
     private PlayerEstado getEstadoLocal() {
         if (estadoAtual == null) {
             return null;
@@ -239,6 +245,9 @@ public class Fase extends JPanel implements ActionListener {
                         desenhaInimigo1(graficos, visual, inimigo);
                     }
                 }
+
+                // Desenha o score compartilhado por cima dos elementos do jogo
+                desenhaScore(graficos);
             }
 
             if (jogoGanho) {
